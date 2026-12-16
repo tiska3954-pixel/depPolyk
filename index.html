@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#17132d">
+<title>depPolyk</title>
+<style>
+:root{--bg:#100d20;--panel:#211b3c;--panel2:#2b2350;--purple:#9865ff;--pink:#ff5fb7;--cyan:#54d9ff;--text:#fff;--muted:#b7afd1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#39205f 0,transparent 36%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.app{max-width:520px;margin:auto;padding:18px 15px 95px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.logo{font-size:27px;font-weight:950;letter-spacing:-1px;background:linear-gradient(90deg,#fff,#d5a5ff,#ff83c8);-webkit-background-clip:text;color:transparent}.tag{font-size:11px;color:#d9caff;background:#39285c;padding:7px 10px;border-radius:20px}
+.hero{padding:20px;border-radius:25px;background:linear-gradient(135deg,#673de0,#b447b8 65%,#f06aab);box-shadow:0 12px 35px #8b3ee544;margin-bottom:17px;position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;right:17px;top:3px;font-size:90px;opacity:.18}.eyebrow{font-size:12px;opacity:.85}.hero h1{font-size:27px;margin:6px 0}.hero p{margin:0;color:#f5eaff;font-size:13px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 12px}.section-title h2{font-size:18px;margin:0}.muted{color:var(--muted);font-size:12px}
+.wallet{background:linear-gradient(135deg,#29214b,#1d1935);border:1px solid #55417d;border-radius:21px;padding:16px;margin-bottom:15px}.wallet-head{display:flex;justify-content:space-between;align-items:center}.wallet-head strong{font-size:16px}.status{font-size:11px;color:#a8f3cb;background:#174b3a;padding:5px 9px;border-radius:20px}.balances{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.balance{background:#ffffff0b;border-radius:14px;padding:11px 8px}.balance small{display:block;color:var(--muted);font-size:11px}.balance b{display:block;font-size:17px;margin-top:5px}.btn{border:0;border-radius:13px;padding:12px 15px;background:linear-gradient(90deg,var(--purple),#b34cdb);color:white;font-weight:750;font-size:14px;width:100%;cursor:pointer}.btn.secondary{background:#ffffff12;border:1px solid #ffffff20}.btn:active{transform:scale(.98)}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.game{min-height:126px;text-align:left;border:1px solid #ffffff15;border-radius:19px;padding:14px;color:white;background:linear-gradient(145deg,#2c2450,#1d1934);cursor:pointer}.game .emoji{font-size:31px}.game b{display:block;font-size:15px;margin-top:8px}.game small{color:var(--muted);font-size:11px}.game:active{transform:scale(.98)}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#17132dee;backdrop-filter:blur(16px);border-top:1px solid #ffffff15;display:flex;justify-content:center;z-index:5}.navinner{max-width:520px;width:100%;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 7px calc(8px + env(safe-area-inset-bottom))}.nav button{background:none;border:0;color:#a99fca;font-size:11px;padding:5px 2px;cursor:pointer}.nav button span{display:block;font-size:20px;margin-bottom:3px}.nav button.active{color:#d9b8ff}
+.page{display:none}.page.active{display:block}.card{background:var(--panel);border:1px solid #ffffff14;border-radius:19px;padding:16px;margin:12px 0}.card h3{margin:0 0 8px}.field{width:100%;border:1px solid #ffffff20;background:#120f24;color:#fff;padding:12px;border-radius:12px;margin:8px 0}
+.gamebox{background:linear-gradient(145deg,#2d2452,#17132c);border-radius:22px;padding:18px;text-align:center;margin-top:15px}.gamebox .big{font-size:66px;margin:10px}.result{min-height:25px;color:#d9b8ff;margin:12px 0}.gridmines{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:15px auto;max-width:300px}.tile{aspect-ratio:1;border:1px solid #ffffff20;border-radius:10px;background:#42366d;color:white;font-size:20px}.tile.open{background:#206b65}.profile-avatar{font-size:54px}.notice{font-size:12px;line-height:1.5;color:var(--muted)}a{color:#d6b7ff}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="logo">depPolyk</div><div class="tag">TELEGRAM MINI APP</div></header>
+<section id="home" class="page active">
+ <div class="hero"><div class="eyebrow">ТВОЯ ИГРОВАЯ ПЛОЩАДКА</div><h1>Играй. Открывай. Собирай.</h1><p>Мини-игры, достижения и коллекция подарков.</p></div>
+ <div class="wallet">
+  <div class="wallet-head"><strong>💼 Кошелёк</strong><span class="status" id="walletStatus">Не подключён</span></div>
+  <div class="balances">
+   <div class="balance"><small>💎 TON</small><b id="tonBalance">—</b></div>
+   <div class="balance"><small>🇷🇺 Рубли</small><b>— ₽</b></div>
+   <div class="balance"><small>⭐ Stars</small><b>—</b></div>
+  </div>
+  <button class="btn" onclick="connectWallet()">Подключить TON-кошелёк</button>
+  <p class="notice">Кошелёк подключается отдельно через TON Connect. Никогда не вводи seed-фразу или приватный ключ на сторонних сайтах.</p>
+ </div>
+ <div class="section-title"><h2>🎮 Игры</h2><span class="muted">Выбери игру</span></div>
+ <div class="games">
+  <button class="game" onclick="openGame('cow')"><div class="emoji">🐮</div><b>Коровка</b><small>Аркадная демоверсия</small></button>
+  <button class="game" onclick="openGame('race')"><div class="emoji">✈️</div><b>Рейс</b><small>Следи за полётом</small></button>
+  <button class="game" onclick="openGame('mines')"><div class="emoji">💣</div><b>Мины</b><small>Логическая демоверсия</small></button>
+  <button class="game" onclick="openGame('rocket')"><div class="emoji">🚀</div><b>Ракета</b><small>Аркадный запуск</small></button>
+  <button class="game" onclick="openGame('plinko')"><div class="emoji">🔮</div><b>Плинко</b><small>Падающий шарик</small></button>
+  <button class="game" onclick="openGame('arcade')"><div class="emoji">🕹️</div><b>Аркада</b><small>Набирай очки</small></button>
+ </div>
+</section>
+<section id="gamesPage" class="page">
+ <div class="section-title"><h2>🎮 Все игры</h2></div>
+ <div class="games">
+  <button class="game" onclick="openGame('cow')"><div class="emoji">🐮</div><b>Коровка</b><small>Демо</small></button>
+  <button class="game" onclick="openGame('race')"><div class="emoji">✈️</div><b>Рейс</b><small>Демо</small></button>
+  <button class="game" onclick="openGame('mines')"><div class="emoji">💣</div><b>Мины</b><small>Демо</small></button>
+  <button class="game" onclick="openGame('rocket')"><div class="emoji">🚀</div><b>Ракета</b><small>Демо</small></button>
+  <button class="game" onclick="openGame('plinko')"><div class="emoji">🔮</div><b>Плинко</b><small>Демо</small></button>
+  <button class="game" onclick="openGame('arcade')"><div class="emoji">🕹️</div><b>Аркада</b><small>Демо</small></button>
+ </div>
+</section>
+<section id="walletPage" class="page">
+ <div class="section-title"><h2>💎 Кошелёк</h2></div>
+ <div class="card"><h3>TON Connect</h3><p class="muted">Подключи совместимый TON-кошелёк. На этом этапе показан интерфейс подключения.</p><button class="btn" onclick="connectWallet()">Подключить кошелёк</button><p id="walletInfo" class="notice">Статус: не подключён</p></div>
+ <div class="card"><h3>Другие валюты</h3><p>⭐ Telegram Stars — для поддерживаемых покупок внутри Telegram.</p><p>🇷🇺 Рубли — отображение и учёт обычных покупок после настройки платёжного провайдера.</p><p class="notice">В этой версии нет пополнения баланса, денежных ставок, денежных выигрышей или вывода средств.</p></div>
+</section>
+<section id="profilePage" class="page">
+ <div class="section-title"><h2>👤 Профиль</h2></div>
+ <div class="card" style="text-align:center"><div class="profile-avatar">🧑‍🚀</div><h3 id="userName">Игрок depPolyk</h3><p class="muted">Уровень 1 · Новичок</p></div>
+ <div class="card"><h3>🏆 Достижения</h3><p>🌟 Первый запуск — скоро</p><p>🎮 Исследователь игр — скоро</p><p>🎁 Коллекционер — скоро</p></div>
+</section>
+<section id="playPage" class="page">
+ <button class="btn secondary" onclick="showPage('gamesPage')">← Все игры</button>
+ <div class="gamebox"><div id="gameEmoji" class="big">🐮</div><h2 id="gameTitle">Коровка</h2><p id="gameDesc" class="muted">Игровая демоверсия</p><div id="gameArea"></div><div id="gameResult" class="result"></div></div>
+ <p class="notice">Демонстрационные игры предназначены только для развлечения. В них нет ставок, денежных призов или реальных денежных операций.</p>
+</section>
+</div>
+<nav class="nav"><div class="navinner">
+<button class="active" data-page="home" onclick="showPage('home')"><span>🏠</span>Главная</button>
+<button data-page="gamesPage" onclick="showPage('gamesPage')"><span>🎮</span>Игры</button>
+<button data-page="walletPage" onclick="showPage('walletPage')"><span>💎</span>Кошелёк</button>
+<button data-page="profilePage" onclick="showPage('profilePage')"><span>👤</span>Профиль</button>
+</div></nav>
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();const u=tg.initDataUnsafe?.user;if(u){document.getElementById('userName').textContent=[u.first_name,u.last_name].filter(Boolean).join(' ')||'Игрок depPolyk';}}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
+const games={
+ cow:['🐮','Коровка','Проведи коровку через игровое поле.'],
+ race:['✈️','Рейс','Запусти самолётик в коротком аркадном раунде.'],
+ mines:['💣','Мины','Открывай клетки и находи безопасные поля.'],
+ rocket:['🚀','Ракета','Запусти ракету и посмотри, как высоко она взлетит.'],
+ plinko:['🔮','Плинко','Отправь шарик вниз по игровому полю.'],
+ arcade:['🕹️','Аркада','Нажми кнопку, чтобы набрать очки.']
+};
+function openGame(key){showPage('playPage');const g=games[key];document.getElementById('gameEmoji').textContent=g[0];document.getElementById('gameTitle').textContent=g[1];document.getElementById('gameDesc').textContent=g[2];document.getElementById('gameResult').textContent='';const a=document.getElementById('gameArea');
+if(key==='mines'){a.innerHTML='<div class="gridmines">'+Array.from({length:25},(_,i)=>`<button class="tile" onclick="mineTap(this,${i})">?</button>`).join('')+'</div><button class="btn secondary" onclick="openGame(&quot;mines&quot;)">Новая доска</button>';}
+else if(key==='cow'){a.innerHTML='<button class="btn" onclick="cowMove()">Помочь коровке 🐮</button>';}
+else if(key==='race'||key==='rocket'){a.innerHTML='<button class="btn" onclick="launch()">Начать раунд</button>';}
+else if(key==='plinko'){a.innerHTML='<button class="btn" onclick="plinko()">Бросить шарик</button>';}
+else{a.innerHTML='<button class="btn" onclick="score()">Нажми и набери очки</button>';}
+}
+function mineTap(el,i){if(el.classList.contains('open'))return;el.classList.add('open');el.textContent=Math.random()>.25?'💎':'💣';document.getElementById('gameResult').textContent=el.textContent==='💎'?'Нашёл безопасную клетку!':'Раунд окончен — попробуй ещё раз.';}
+function cowMove(){document.getElementById('gameEmoji').textContent=['🐮','🐄','🐮','🐄'][Math.floor(Math.random()*4)];document.getElementById('gameResult').textContent='Коровка сделала шаг! Продолжай играть.';}
+function launch(){document.getElementById('gameEmoji').textContent='🛫';document.getElementById('gameResult').textContent='Самолёт взлетел! Демораунд завершён.';}
+function plinko(){document.getElementById('gameEmoji').textContent=['🔮','🟣','💠','✨'][Math.floor(Math.random()*4)];document.getElementById('gameResult').textContent='Шарик прошёл поле!';}
+function score(){document.getElementById('gameResult').textContent='Отлично! Ты сыграл раунд.';}
+function connectWallet(){document.getElementById('walletInfo').textContent='TON Connect будет активирован после добавления адреса manifest и настройки проекта.';alert('Для настоящего подключения TON Connect нужно разместить приложение на HTTPS-домене и настроить tonconnect-manifest.json.');}
+</script>
+</body></html>
