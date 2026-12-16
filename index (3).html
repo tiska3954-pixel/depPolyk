@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#17132d">
+<title>depPolyk</title>
+<style>
+:root{--bg:#100d20;--panel:#211b3c;--purple:#9865ff;--pink:#ff5fb7;--text:#fff;--muted:#b7afd1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#39205f 0,transparent 36%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.app{max-width:520px;margin:auto;padding:18px 15px 100px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.logo{font-size:27px;font-weight:950;letter-spacing:-1px;background:linear-gradient(90deg,#fff,#d5a5ff,#ff83c8);-webkit-background-clip:text;color:transparent}.tag{font-size:11px;color:#d9caff;background:#39285c;padding:7px 10px;border-radius:20px}
+.hero{padding:20px;border-radius:25px;background:linear-gradient(135deg,#673de0,#b447b8 65%,#f06aab);box-shadow:0 12px 35px #8b3ee544;margin-bottom:17px;position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;right:17px;top:3px;font-size:90px;opacity:.18}.eyebrow{font-size:12px;opacity:.85}.hero h1{font-size:27px;margin:6px 0}.hero p{margin:0;color:#f5eaff;font-size:13px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 12px}.section-title h2{font-size:18px;margin:0}.muted{color:var(--muted);font-size:12px}
+.wallet{background:linear-gradient(135deg,#29214b,#1d1935);border:1px solid #55417d;border-radius:21px;padding:16px;margin-bottom:15px}.wallet-head{display:flex;justify-content:space-between;align-items:center}.status{font-size:11px;color:#a8f3cb;background:#174b3a;padding:5px 9px;border-radius:20px}.balances{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.balance{background:#ffffff0b;border-radius:14px;padding:11px 8px}.balance small{display:block;color:var(--muted);font-size:11px}.balance b{display:block;font-size:17px;margin-top:5px}
+.btn{border:0;border-radius:13px;padding:12px 15px;background:linear-gradient(90deg,var(--purple),#b34cdb);color:white;font-weight:750;font-size:14px;width:100%;cursor:pointer}.btn.secondary{background:#ffffff12;border:1px solid #ffffff20}.btn:disabled{opacity:.5;cursor:not-allowed}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.game{min-height:126px;text-align:left;border:1px solid #ffffff15;border-radius:19px;padding:14px;color:white;background:linear-gradient(145deg,#2c2450,#1d1934);cursor:pointer}.game .emoji{font-size:31px}.game b{display:block;font-size:15px;margin-top:8px}.game small{color:var(--muted);font-size:11px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#17132dee;backdrop-filter:blur(16px);border-top:1px solid #ffffff15;display:flex;justify-content:center;z-index:5}.navinner{max-width:520px;width:100%;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 7px calc(8px + env(safe-area-inset-bottom))}.nav button{background:none;border:0;color:#a99fca;font-size:10px;padding:5px 2px;cursor:pointer}.nav button span{display:block;font-size:19px;margin-bottom:3px}.nav button.active{color:#d9b8ff}
+.page{display:none}.page.active{display:block}.card{background:var(--panel);border:1px solid #ffffff14;border-radius:19px;padding:16px;margin:12px 0}.card h3{margin:0 0 8px}.notice{font-size:12px;line-height:1.5;color:var(--muted)}.gamebox{background:linear-gradient(145deg,#2d2452,#17132c);border-radius:22px;padding:18px;text-align:center;margin-top:15px}.gamebox .big{font-size:66px;margin:10px}.result{min-height:25px;color:#d9b8ff;margin:12px 0}.gridmines{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:15px auto;max-width:300px}.tile{aspect-ratio:1;border:1px solid #ffffff20;border-radius:10px;background:#42366d;color:white;font-size:20px}.tile.open{background:#206b65}.profile-avatar{font-size:54px}.stat{background:#ffffff0b;border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font-size:22px}.casebox{background:linear-gradient(145deg,#493078,#252044);border:1px solid #9a72e8;border-radius:22px;padding:22px;text-align:center}.caseicon{font-size:65px}.reward{padding:12px;border-radius:13px;background:#ffffff0d;margin:8px 0}.row{display:flex;gap:8px}.row>*{flex:1}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="logo">depPolyk</div><div class="tag">TELEGRAM MINI APP</div></header>
+<section id="home" class="page active">
+ <div class="hero"><div class="eyebrow">ТВОЯ ИГРОВАЯ ПЛОЩАДКА</div><h1>Играй. Открывай. Собирай.</h1><p>Мини-игры, игровые очки и коллекция подарков.</p></div>
+ <div class="wallet">
+  <div class="wallet-head"><strong>⭐ Игровые очки</strong><span class="status">Без покупок</span></div>
+  <div class="balances"><div class="balance"><small>Твой счёт</small><b id="pointsHome">0</b></div><div class="balance"><small>Уровень</small><b id="levelHome">1</b></div><div class="balance"><small>Кейсы</small><b id="caseHome">0</b></div></div>
+  <p class="notice">Очки нельзя купить, продать или вывести. Они нужны только для рекордов и коллекции внутри игры.</p>
+ </div>
+ <div class="section-title"><h2>🎮 Игры</h2><span class="muted">Выбери режим</span></div>
+ <div class="games" id="homeGames"></div>
+ <div class="section-title"><h2>🎁 Ежедневный кейс</h2><span class="muted">Раз в сутки</span></div>
+ <div class="card"><p>Загляни за ежедневным подарком и пополни коллекцию.</p><button class="btn" onclick="showPage('casesPage')">Открыть кейсы</button></div>
+</section>
+<section id="gamesPage" class="page"><div class="section-title"><h2>🎮 Все игры</h2></div><div class="games" id="allGames"></div></section>
+<section id="casesPage" class="page">
+ <div class="section-title"><h2>🎁 Ежедневные кейсы</h2><span class="muted">Бесплатно</span></div>
+ <div class="casebox"><div class="caseicon">🎁</div><h2>Кейс дня</h2><p class="muted">Один гарантированный подарок каждый день</p><div id="caseRewardPreview" class="reward">Сегодняшний подарок: загрузка…</div><button id="openCaseBtn" class="btn" onclick="openDailyCase()">Открыть бесплатный кейс</button><p id="caseStatus" class="notice"></p></div>
+ <div class="card"><h3>🎨 Возможные подарки</h3><div id="collectionPreview"></div><p class="notice">Список подарков открыт заранее. В кейсе нет платных попыток, ставок или покупок.</p></div>
+ <div class="card"><h3>🎒 Моя коллекция</h3><div id="inventory">Пока пусто — забери первый подарок!</div></div>
+</section>
+<section id="walletPage" class="page">
+ <div class="section-title"><h2>💎 Кошелёк</h2></div>
+ <div class="card"><h3>Игровой счёт</h3><p>Очки начисляются за прохождение мини-игр. Они не являются валютой и не имеют денежной стоимости.</p><div class="stat"><b id="pointsWallet">0</b><span class="muted">игровых очков</span></div></div>
+ <div class="card"><h3>Безопасность</h3><p class="notice">В этой версии нет пополнений, денежных ставок, денежных выигрышей, покупок кейсов или вывода средств. Подключение криптокошелька не требуется.</p></div>
+</section>
+<section id="profilePage" class="page">
+ <div class="section-title"><h2>👤 Профиль</h2></div>
+ <div class="card" style="text-align:center"><div class="profile-avatar">🧑‍🚀</div><h3 id="userName">Игрок depPolyk</h3><p class="muted">Твой игровой профиль</p></div>
+ <div class="row"><div class="stat"><b id="pointsProfile">0</b><span class="muted">Очки</span></div><div class="stat"><b id="gamesPlayed">0</b><span class="muted">Раундов</span></div></div>
+ <div class="card"><h3>🏆 Достижения</h3><p>🌟 Первый раунд — сыграй в любую игру</p><p>🎮 Исследователь — попробуй 3 режима</p><p>🎁 Коллекционер — забери ежедневный кейс</p></div>
+</section>
+<section id="playPage" class="page">
+ <button class="btn secondary" onclick="showPage('gamesPage')">← Все игры</button>
+ <div class="gamebox"><div id="gameEmoji" class="big">🐮</div><h2 id="gameTitle">Коровка</h2><p id="gameDesc" class="muted"></p><div id="gameArea"></div><div id="gameResult" class="result"></div></div>
+ <div class="card"><b>⭐ Игровые очки: <span id="pointsGame">0</span></b><p class="notice">Играй ради рекорда: здесь нет ставок и потери очков.</p></div>
+</section>
+</div>
+<nav class="nav"><div class="navinner">
+<button class="active" data-page="home" onclick="showPage('home')"><span>🏠</span>Главная</button>
+<button data-page="gamesPage" onclick="showPage('gamesPage')"><span>🎮</span>Игры</button>
+<button data-page="casesPage" onclick="showPage('casesPage')"><span>🎁</span>Кейсы</button>
+<button data-page="walletPage" onclick="showPage('walletPage')"><span>⭐</span>Очки</button>
+<button data-page="profilePage" onclick="showPage('profilePage')"><span>👤</span>Профиль</button>
+</div></nav>
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();const u=tg.initDataUnsafe?.user;if(u){document.getElementById('userName').textContent=[u.first_name,u.last_name].filter(Boolean).join(' ')||'Игрок depPolyk';}}
+const $=id=>document.getElementById(id);
+const catalog=[
+ {id:'cow',icon:'🐮',name:'Коровка',desc:'Нажимай и помоги коровке пройти маршрут.'},
+ {id:'race',icon:'✈️',name:'Рейс',desc:'Проведи самолётик через облака.'},
+ {id:'mines',icon:'💣',name:'Мины',desc:'Найди безопасные клетки на поле.'},
+ {id:'rocket',icon:'🚀',name:'Ракета',desc:'Удерживай запуск и набери высоту.'},
+ {id:'plinko',icon:'🔮',name:'Плинко',desc:'Запусти шарик и собери очки за попадание.'},
+ {id:'arcade',icon:'🕹️',name:'Аркада',desc:'Проверь скорость реакции.'}
+];
+let state={points:0,played:0,opened:[],inventory:[],lastCase:'',best:{},seen:[]};
+try{state={...state,...JSON.parse(localStorage.getItem('depPolykState')||'{}')}}catch(e){}
+function save(){localStorage.setItem('depPolykState',JSON.stringify(state));updateUI()}
+function updateUI(){
+ ['pointsHome','pointsWallet','pointsProfile','pointsGame'].forEach(id=>$(id).textContent=state.points);
+ $('gamesPlayed').textContent=state.played;$('levelHome').textContent=1+Math.floor(state.points/100);
+ $('caseHome').textContent=state.lastCase===today()?0:1;
+ $('openCaseBtn').disabled=state.lastCase===today();
+ $('openCaseBtn').textContent=state.lastCase===today()?'Кейс уже открыт сегодня':'Открыть бесплатный кейс';
+ $('caseStatus').textContent=state.lastCase===today()?'Ты уже забрал сегодняшний подарок. Возвращайся завтра!':'Кейс доступен — забери подарок дня.';
+ $('inventory').innerHTML=state.inventory.length?state.inventory.map(x=>`<div class="reward">${x.icon} <b>${x.name}</b> <span class="muted">×${x.count}</span></div>`).join(''):'Пока пусто — забери первый подарок!';
+}
+function today(){const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='casesPage')renderCases()}
+function gameCards(){return catalog.map(g=>`<button class="game" onclick="openGame('${g.id}')"><div class="emoji">${g.icon}</div><b>${g.name}</b><small>Играй и набирай очки</small></button>`).join('')}
+$('homeGames').innerHTML=gameCards();$('allGames').innerHTML=gameCards();
+const gifts=[
+ {icon:'🌸',name:'Сакура',rarity:'Обычный'},
+ {icon:'💜',name:'Фиолетовый кристалл',rarity:'Обычный'},
+ {icon:'🪐',name:'Мини-планета',rarity:'Редкий'},
+ {icon:'👑',name:'Корона depPolyk',rarity:'Эпический'},
+ {icon:'🐉',name:'Дракончик',rarity:'Легендарный'}
+];
+function dailyGift(){const day=Math.floor(Date.now()/86400000);return gifts[day%gifts.length]}
+function renderCases(){$('caseRewardPreview').textContent='Сегодня гарантированно: '+dailyGift().icon+' '+dailyGift().name;$('collectionPreview').innerHTML=gifts.map(g=>`<div class="reward">${g.icon} <b>${g.name}</b> <span class="muted">· ${g.rarity}</span></div>`).join('');updateUI()}
+function openDailyCase(){if(state.lastCase===today())return;const gift=dailyGift();state.lastCase=today();const old=state.inventory.find(x=>x.name===gift.name);if(old)old.count++;else state.inventory.push({...gift,count:1});$('caseStatus').textContent='Получено: '+gift.icon+' '+gift.name+'!';save();renderCases()}
+const games={
+ cow:['🐮','Коровка','Нажми пять раз, чтобы провести коровку к финишу.',()=>{let n=0;$('gameArea').innerHTML='<p id="cowCount">Шаги: 0 / 5</p><button class="btn" id="cowBtn">Сделать шаг 🐮</button>';$('cowBtn').onclick=()=>{n++;$('cowCount').textContent=`Шаги: ${n} / 5`;if(n>=5)finish(20,'Коровка дошла до финиша! +20 очков');};}],
+ race:['✈️','Рейс','Нажимай, чтобы самолёт пролетел через 8 облаков.',()=>{let n=0;$('gameArea').innerHTML='<p id="raceCount">Облака: 0 / 8</p><button class="btn" id="raceBtn">Лететь ✈️</button>';$('raceBtn').onclick=()=>{n++;$('raceCount').textContent=`Облака: ${n} / 8`;if(n>=8)finish(25,'Маршрут пройден! +25 очков');};}],
+ mines:['💣','Мины','Открой 5 безопасных клеток. За ошибку очки не снимаются.',()=>{let safe=0;let traps=new Set();while(traps.size<5)traps.add(Math.floor(Math.random()*25));$('gameArea').innerHTML='<div class="gridmines">'+Array.from({length:25},(_,i)=>`<button class="tile" data-i="${i}">?</button>`).join('')+'</div><p id="mineCount">Безопасные клетки: 0 / 5</p><button class="btn secondary" id="newMinesBtn">Новая доска</button>';$('newMinesBtn').onclick=()=>openGame('mines');$('gameArea').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{if(b.disabled)return;b.disabled=true;const i=+b.dataset.i;if(traps.has(i)){b.textContent='💣';$('gameResult').textContent='Попалась ловушка — попробуй новую доску. Очки не теряются.';$('gameArea').querySelectorAll('.tile').forEach(x=>x.disabled=true);}else{b.textContent='💎';b.classList.add('open');safe++;$('mineCount').textContent=`Безопасные клетки: ${safe} / 5`;if(safe>=5)finish(30,'Поле пройдено! +30 очков');}});}],
+ rocket:['🚀','Ракета','Нажми кнопку запуска 7 раз, чтобы вывести ракету на орбиту.',()=>{let n=0;$('gameArea').innerHTML='<p id="rocketCount">Мощность: 0 / 7</p><button class="btn" id="rocketBtn">Запуск 🚀</button>';$('rocketBtn').onclick=()=>{n++;$('rocketCount').textContent=`Мощность: ${n} / 7`;if(n>=7)finish(25,'Ракета на орбите! +25 очков');};}],
+ plinko:['🔮','Плинко','Брось шарик. Получи очки за завершённый бросок.',()=>{$('gameArea').innerHTML='<div class="big">🔮</div><button class="btn" id="plinkoBtn">Бросить шарик</button>';$('plinkoBtn').onclick=()=>{const score=[5,10,15,20][Math.floor(Math.random()*4)];finish(score,`Шарик приземлился! +${score} очков`);};}],
+ arcade:['🕹️','Аркада','Нажми кнопку 10 раз до завершения таймера раунда.',()=>{let n=0;$('gameArea').innerHTML='<p id="arcadeCount">Нажатия: 0 / 10</p><button class="btn" id="arcadeBtn">Жми! 🕹️</button>';$('arcadeBtn').onclick=()=>{n++;$('arcadeCount').textContent=`Нажатия: ${n} / 10`;if(n>=10)finish(15,'Раунд завершён! +15 очков');};}]
+};
+let current='';
+function openGame(key){current=key;const g=games[key];state.seen=state.seen||[];if(!state.seen.includes(key))state.seen.push(key);showPage('playPage');$('gameEmoji').textContent=g[0];$('gameTitle').textContent=g[1];$('gameDesc').textContent=g[2];$('gameResult').textContent='';g[3]();save()}
+function finish(points,message){$('gameResult').textContent=message;state.points+=points;state.played++;save();$('gameArea').querySelectorAll('button').forEach(b=>b.disabled=true)}
+updateUI();renderCases();
+</script>
+</body></html>
